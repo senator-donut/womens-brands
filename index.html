@@ -15,7 +15,8 @@
   --ink: #1f1c18;
   --muted: #74695c;
   --rule: #d9d0c1;
-  --frame: #ffffff;
+  --frame: #ece5d8;
+  --chip: #fbf9f4;
   --mark: #8a2f26;
   --display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
   --text: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
@@ -140,7 +141,18 @@ a { color: inherit; }
   background: var(--frame);
   overflow: hidden;
 }
-.frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  padding: 7% 6%;
+  /* The stores shoot on white: multiplying onto the mat turns that white
+     into the mat's own tone, so the piece sits on the page like print. */
+  mix-blend-mode: multiply;
+  transition: transform .5s ease;
+}
+.piece:hover .frame img { transform: scale(1.025); }
 .frame.noimg::after {
   content: "No picture";
   position: absolute; inset: 0;
@@ -165,9 +177,9 @@ a { color: inherit; }
 .sz { margin: 6px 0 0; font-size: .86rem; letter-spacing: .06em; }
 .sz.none { font-style: italic; color: var(--muted); letter-spacing: 0; }
 .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
-.swatches a { display: block; width: 34px; height: 42px; background: var(--frame); border: 1px solid var(--rule); }
+.swatches a { display: block; width: 34px; height: 42px; background: var(--frame); border: 1px solid transparent; }
 .swatches a:hover { border-color: var(--ink); }
-.swatches img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.swatches img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 3px; mix-blend-mode: multiply; }
 .stores { margin: 6px 0 0; padding: 0; list-style: none; font-size: .92rem; }
 .stores li { padding: 1px 0; }
 .stores a { text-decoration: none; }
@@ -239,7 +251,7 @@ footer p { margin: 4px auto; max-width: 44em; }
   .chip {
     min-height: 40px;
     padding: 8px 14px;
-    background: var(--frame);
+    background: var(--chip);
     border: 1px solid var(--rule);
     color: var(--ink);
     font: inherit;
