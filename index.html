@@ -153,6 +153,16 @@ a { color: inherit; }
   transition: transform .5s ease;
 }
 .piece:hover .frame img { transform: scale(1.025); }
+/* Sale badge (Paul, Dec 8): small red tab in the photo's top right, only on
+   pieces the store has marked down. */
+.frame .sale {
+  position: absolute; top: 10px; right: 10px;
+  padding: 3px 8px 2px;
+  background: var(--mark); color: #fff;
+  font-family: var(--display); font-weight: 600;
+  font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  line-height: 1.4;
+}
 .frame.noimg::after {
   content: "No picture";
   position: absolute; inset: 0;
@@ -440,7 +450,8 @@ footer p { margin: 4px auto; max-width: 44em; }
       (it.h ? ' &middot; hidden brand' : '') + '</p>';
     return '<article class="piece">' +
       '<a class="frame' + (it.im ? '' : ' noimg') + '" href="' + esc(safeUrl(it.u)) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">' +
-      (it.im ? '<img src="' + esc(safeUrl(it.im)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</a>' +
+      (it.im ? '<img src="' + esc(safeUrl(it.im)) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
+      (g.items.some(function (x) { return x.w; }) ? '<span class="sale">Sale</span>' : '') + '</a>' +
       '<p class="label">' + esc(it.b) + '</p>' +
       '<h3 class="name"><a href="' + esc(safeUrl(it.u)) + '" target="_blank" rel="noopener noreferrer">' + esc(it.t) + '</a></h3>' +
       priceLine(g) + where + swatches(g) + sizesLine(g) +
